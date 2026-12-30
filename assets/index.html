@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUIS0S1 Ecosystem</title>
+  <title>LUIS0S1 — Ecossistema</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <footer class="eco-demo-footer">
-    <button type="button" class="eco-trigger" id="eco-trigger" aria-haspopup="dialog" aria-controls="eco-modal">
-      <span class="eco-trigger-dot" id="eco-trigger-dot"></span>
-      <span id="eco-trigger-label">LUIS0S1</span>
-    </button>
-  </footer>
-  <script src="./script.js" defer></script>
+  <!-- Botão invisível só para o script.js conseguir disparar a abertura -->
+  <button type="button" id="eco-trigger" hidden aria-hidden="true"></button>
+
+  <script src="./script.js"></script>
+  <script>
+    // Dispara a abertura do pop-up automaticamente assim que o DOM carregar
+    window.addEventListener("DOMContentLoaded", function () {
+      var trigger = document.getElementById("eco-trigger");
+      if (trigger) trigger.click();
+    });
+  </script>
 </body>
 </html>

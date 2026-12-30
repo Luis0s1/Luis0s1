@@ -1,83 +1,81 @@
-# Regras do Ecossistema de Rodapé (`@luis0s1`)
+# Guia Rápido do Ecossistema (@luis0s1)
 
-Este guia explica como vincular o pop-up do ecossistema ao rodapé de qualquer site, como personalizar apenas um site específico usando atributos ou `tags`, e como o sistema de verificação diária funciona.
-
-> **Uso Livre:** Qualquer pessoa tem **100% de liberdade** para copiar, modificar, adaptar e reutilizar este sistema em seus próprios sites e repositórios. Basta trocar a URL do `ecosystem.json` e os links dos seus projetos.
-
----
-
-## 1. Como vincular no rodapé de um site
-
-Coloque o CSS no `<head>`, o botão minimalista dentro do `<footer>` e o script no final da página:
-
-```html
-<link rel="stylesheet" href="./assets/style.css">
-
-<footer>
-  <button type="button" class="eco-trigger" id="eco-trigger" aria-haspopup="dialog" aria-controls="eco-modal">
-    <span id="eco-trigger-label">LUIS0S1</span>
-  </button>
-</footer>
-
-<script src="./assets/script.js" defer></script>
-```
-
-O botão do rodapé **não tem ponto verde** — ele herda automaticamente a cor (`color`) e a fonte (`font-family`) do `<footer>` onde estiver colocado.
+Arquivos principais do repositório central:
+- `ecosystem.json` — dados do perfil e lista de projetos
+- `script.js` — lógica do pop-up, tema automático, cache offline e pré-carregamento
+- `style.css` — visual, blur e centralização responsiva (incluindo celular)
+- `index.html` — página standalone que já abre o pop-up direto
 
 ---
 
-## 2. Como personalizar o botão só para um site específico
+## 1. Como usar as `tags` no `ecosystem.json`
 
-Você pode adaptar o botão diretamente no HTML daquele site sem mexer no `script.js` nem no `style.css`:
-
-* `data-eco-label="Projetos"` — troca o texto do botão só nesse site.
-* `data-eco-class="minha-classe"` — adiciona classes CSS próprias do site ao botão.
-* `data-eco-style="border-radius: 6px; padding: 4px 10px;"` — aplica estilos inline extras só nesse botão.
-
-Exemplo:
-
-```html
-<button
-  type="button"
-  class="eco-trigger"
-  id="eco-trigger"
-  data-eco-label="Meus Sites"
-  data-eco-style="border-radius: 8px;"
->
-  <span id="eco-trigger-label">LUIS0S1</span>
-</button>
-```
-
----
-
-## 3. Como funciona a atualização e verificação por dia
-
-* O script salva **apenas o dia do mês** (ex.: `2`, `12`, `28`) em `localStorage`.
-* Toda vez que a página é recarregada, ele faz uma busca leve em segundo plano primeiro no repositório (`ECOSYSTEM_URL`) e, se não encontrar, nos caminhos locais (`./ecosystem.json` e `../ecosystem.json`).
-* Se o dia salvo for diferente do dia atual ou o conteúdo tiver mudado, ele atualiza os dados e salva o novo dia automaticamente.
-* **Sem internet:** exibe a mensagem *Sem conexão com a internet* (no idioma do site/aparelho: `en`, `pt` ou `es`).
-* **Erro ao carregar:** exibe a mensagem *Erro ao carregar os dados do ecossistema*.
-
----
-
-## 4. Guia Rápido de Tags (`ecosystem.json`)
-
-Dentro de cada projeto em `ecosystem.json`, use `"tags": {}` para personalizar só aquele item:
+Dentro de cada projeto em `"projects": [ ... ]`, você pode personalizar o comportamento sem mexer no `script.js` usando o objeto `"tags": { ... }`:
 
 ```json
-{
+"tags": {
   "repoLabel": {
     "en": "Offline",
     "pt": "Offline",
     "es": "Offline"
   },
   "siteLabel": {
-    "en": "Open App",
-    "pt": "Abrir App",
-    "es": "Abrir App"
+    "en": "Live Demo",
+    "pt": "Ver Site",
+    "es": "Ver Sitio"
   },
   "nameLabel": "Xadra (Offline)",
-  "logoUrl": "https://github.com/Luis0s1/xadra-chess-web",
+  "logoUrl": "[https://github.com/Luis0s1/xadra-offline](https://github.com/Luis0s1/xadra-offline)",
   "svgIcon": "<svg>...</svg>"
 }
 ```
+
+- **`repoLabel`** — troca o texto do botão de repositório (aceita texto simples ou `{ en, pt, es }`).
+- **`siteLabel`** — troca o texto do botão de site (aceita texto simples ou `{ en, pt, es }`).
+- **`nameLabel`** — troca o nome exibido do projeto (aceita texto simples ou `{ en, pt, es }`).
+- **`logoUrl`** — muda o link ao clicar na logo do projeto (por padrão abre a pasta `assets` do repositório).
+- **`svgIcon`** — substitui a imagem da logo por um `<svg>` inline customizado.
+
+---
+
+## 2. Como vincular em qualquer site (PlayHub, Xadra, PulseChat, etc.)
+
+Você **não** precisa copiar o `ecosystem.json` para cada site — o `script.js` já busca sempre a versão mais nova do repositório central e salva em cache para funcionar offline.
+
+### Passo 1 — Importar CSS e JS
+No `<head>`:
+```html
+<link rel="stylesheet" href="CAMINHO/style.css">
+```
+
+Antes de fechar o `</body>`:
+```html
+<script src="CAMINHO/script.js"></script>
+```
+
+### Passo 2 — Ligar a um botão existente
+Basta adicionar o atributo `data-eco-open` (ou o id `eco-trigger`) em qualquer botão ou link do seu rodapé:
+```html
+<button type="button" data-eco-open>Ecossistema</button>
+```
+
+Ou chamar direto via JavaScript:
+```javascript
+window.openEcosystem();
+```
+
+### Opcional — Customizar o botão do rodapé
+Se usar `#eco-trigger`, você pode ajustar sem mexer no CSS principal:
+- `data-eco-label="Mais projetos"` — troca o texto do botão
+- `data-eco-class="minha-classe"` — adiciona classes do próprio site
+- `data-eco-style="font-size: 12px;"` — aplica estilo inline rápido
+
+---
+
+## 3. Regras básicas para não quebrar
+
+- **JSON puro:** o `ecosystem.json` **não** aceita comentários (`/* ... */` ou `//`), vírgula sobrando no último item nem chaves `}` extras. Se der erro de sintaxe, o script cai no cache antigo e exibe `"Error loading ecosystem data"`.
+- **Links completos:** sempre coloque `https://` em `siteUrl`, `repoUrl` e `logoUrl`.
+- **Fechar o pop-up:** clicar no `×`, clicar fora da caixa ou apertar `Esc` fecha o modal.
+- **Tema automático:** o pop-up segue a ordem **1º tema/cor do site**, **2º tema do celular/sistema** (`prefers-color-scheme`) e **3º fallback escuro** (`#000000` com texto `#f5f5f5`).
+- **Offline automático:** o `script.js` já baixa o `ecosystem.json`, o avatar e todas as logos em segundo plano assim que a página carrega.

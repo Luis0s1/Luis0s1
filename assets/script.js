@@ -526,9 +526,8 @@ const logoTarget = tags.logoUrl || (hasRepo ? p.repoUrl.replace(/\/$/, "") + "/t
     window.scrollTo(0, savedScrollY);
   }
 
-  function init() {
+    function init() {
     extractHostTheme();
-    applyFooterAdaptation();
 
     const backdrop = document.createElement("div");
     backdrop.className = "eco-backdrop";
@@ -539,12 +538,22 @@ const logoTarget = tags.logoUrl || (hasRepo ? p.repoUrl.replace(/\/$/, "") + "/t
     });
     document.body.appendChild(backdrop);
 
-    const trigger = document.getElementById("eco-trigger");
-    if (trigger) {
-      trigger.addEventListener("click", function () {
+    // Expõe funções globais para qualquer botão de qualquer site abrir/fechar o pop-up
+    window.openEcosystem = function () {
+      openModal(backdrop);
+    };
+    window.closeEcosystem = function () {
+      closeModal(backdrop);
+    };
+
+    // Vincula automaticamente qualquer elemento com [data-eco-open] ou #eco-trigger
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-eco-open], #eco-trigger");
+      if (btn) {
+        e.preventDefault();
         openModal(backdrop);
-      });
-    }
+      }
+    });
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !backdrop.hidden) closeModal(backdrop);
@@ -566,9 +575,17 @@ const logoTarget = tags.logoUrl || (hasRepo ? p.repoUrl.replace(/\/$/, "") + "/t
       currentData = cached.data;
     }
 
-    checkUpdates();
-  }
+    checkUpdates(function (freshData, status) {
+      if (!backdrop.hidden) {
+        renderModalContent(backdrop, freshData, status);
+      }
+    });
 
+    // Se estiver no index.html standalone (data-eco-auto-open="true"), já abre o pop-up direto
+    if (document.body && document.body.getAttribute("data-eco-auto-open") === "true") {
+      openModal(backdrop);
+    }
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {
