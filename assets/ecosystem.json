@@ -39,6 +39,15 @@
       "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-pulsechat.svg",
       "logoFallback": "https://raw.githubusercontent.com/Luis0s1/pulsechat/main/assets/logo.svg",
       "tags": {}
+    },
+    {
+      "id": "muxora",
+      "name": "Muxora",
+      "siteUrl": "https://luis0s1.github.io/muxora/",
+      "repoUrl": "https://github.com/Luis0s1/muxora",
+      "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-muxora.svg",
+      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/muxora/main/assets/imagens/logo.svg",
+      "tags": {}
     }
   ]
 }
