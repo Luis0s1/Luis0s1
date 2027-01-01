@@ -6,6 +6,61 @@
   const AVATAR_CACHE_KEY = "luis0s1_eco_avatar";
   const LOGO_CACHE_PREFIX = "luis0s1_eco_logo_";
 
+  const SITE_BASE_URL = "https://luis0s1.github.io/Luis0s1/";
+  const CSS_FALLBACK_FILES = [
+    "style.css",
+    "css/style.css",
+    "css/move.css",
+    "css/movimentacao.css",
+    "css/animations.css"
+  ];
+
+  async function autoLoadRemoteStyles() {
+    const loaded = new Set();
+
+    function injectCss(href) {
+      if (!href || loaded.has(href)) return;
+      loaded.add(href);
+      const exists = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+        .some(function (el) { return el.href === href; });
+      if (exists) return;
+
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.setAttribute("data-eco-style", "true");
+      document.head.appendChild(link);
+    }
+
+    // 1. Lê o index.html do Luis0s1.github.io/Luis0s1/ e puxa TODOS os CSS listados lá
+    if (navigator.onLine) {
+      try {
+        const res = await fetch(SITE_BASE_URL + "index.html", { cache: "no-store" });
+        if (res.ok) {
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const links = doc.querySelectorAll('link[rel="stylesheet"]');
+          links.forEach(function (el) {
+            const rawHref = el.getAttribute("href");
+            if (rawHref) {
+              const fullUrl = new URL(rawHref, SITE_BASE_URL).href;
+              injectCss(fullUrl);
+            }
+          });
+          if (links.length > 0) return;
+        }
+      } catch (e) {
+        // Se falhar, usa a lista de fallback abaixo
+      }
+    }
+
+    // 2. Fallback caso o index não responda
+    CSS_FALLBACK_FILES.forEach(function (file) {
+      injectCss(new URL(file, SITE_BASE_URL).href);
+    });
+  }
+
+
   const SIMPLE_AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
     '<rect width="64" height="64" rx="32" fill="#525252"/>' +

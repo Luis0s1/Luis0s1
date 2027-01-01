@@ -48,6 +48,15 @@
       "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-muxora.svg",
       "logoFallback": "https://raw.githubusercontent.com/Luis0s1/muxora/main/assets/imagens/logo.svg",
       "tags": {}
+    },
+    {
+      "id": "festprofile",
+      "name": "FestProfile",
+      "siteUrl": "https://luis0s1.github.io/festprofile/",
+      "repoUrl": "https://github.com/Luis0s1/festprofile",
+      "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-festprofile.svg",
+      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/festprofile/main/assets/logo.svg",
+      "tags": {}
     }
   ]
 }
