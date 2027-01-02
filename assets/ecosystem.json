@@ -10,7 +10,8 @@
       "siteUrl": "https://luis0s1.github.io/forge-ui.md/",
       "repoUrl": "https://github.com/Luis0s1/forge-ui.md",
       "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo.svg",
-      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo.svg",
+      "logo2": "https://raw.githubusercontent.com/Luis0s1/Luis0s1/main/assets/logo/logo-forge-ui.md.svg",
+      "logo3": "https://luis0s1.github.io/Luis0s1/assets/logo/logo-forge-ui.md.svg",
       "tags": {}
     },
     {
@@ -19,25 +20,8 @@
       "siteUrl": "https://luis0s1.github.io/playhub",
       "repoUrl": "https://github.com/Luis0s1/playhub",
       "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-playhub.svg",
-      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/playhub/main/assets/logo.svg",
-      "tags": {}
-    },
-    {
-      "id": "xadra",
-      "name": "Xadra",
-      "siteUrl": "https://luis0s1.github.io/xadra-offline",
-      "repoUrl": "https://github.com/Luis0s1/xadra-offline",
-      "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-xadra.svg",
-      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/xadra-offline/main/assets/logo.svg",
-      "tags": {}
-    },
-    {
-      "id": "pulsechat",
-      "name": "PulseChat",
-      "siteUrl": "https://luis0s1.github.io/pulsechat/",
-      "repoUrl": "https://github.com/Luis0s1/pulsechat",
-      "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-pulsechat.svg",
-      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/pulsechat/main/assets/logo.svg",
+      "logo2": "https://raw.githubusercontent.com/Luis0s1/playhub/main/assets/logo.svg",
+      "logo3": "https://luis0s1.github.io/Luis0s1/assets/logo/logo-playhub.svg",
       "tags": {}
     },
     {
@@ -46,7 +30,8 @@
       "siteUrl": "https://luis0s1.github.io/muxora/",
       "repoUrl": "https://github.com/Luis0s1/muxora",
       "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-muxora.svg",
-      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/muxora/main/assets/imagens/logo.svg",
+      "logo2": "https://raw.githubusercontent.com/Luis0s1/muxora/main/assets/imagens/logo.svg",
+      "logo3": "https://luis0s1.github.io/Luis0s1/assets/logo/logo-muxora.svg",
       "tags": {}
     },
     {
@@ -55,7 +40,28 @@
       "siteUrl": "https://luis0s1.github.io/festprofile/",
       "repoUrl": "https://github.com/Luis0s1/festprofile",
       "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-festprofile.svg",
-      "logoFallback": "https://raw.githubusercontent.com/Luis0s1/festprofile/main/assets/logo.svg",
+      "logo2": "https://raw.githubusercontent.com/Luis0s1/festprofile/main/assets/logo.svg",
+      "logo3": "https://luis0s1.github.io/Luis0s1/assets/logo/logo-festprofile.svg",
+      "tags": {}
+    },
+    {
+      "id": "xadra",
+      "name": "Xadra",
+      "siteUrl": "https://luis0s1.github.io/xadra-offline",
+      "repoUrl": "https://github.com/Luis0s1/xadra-offline",
+      "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-xadra.svg",
+      "logo2": "https://raw.githubusercontent.com/Luis0s1/xadra-offline/main/assets/logo.svg",
+      "logo3": "https://luis0s1.github.io/Luis0s1/assets/logo/logo-xadra.svg",
+      "tags": {}
+    },
+    {
+      "id": "pulsechat",
+      "name": "PulseChat",
+      "siteUrl": "https://luis0s1.github.io/pulsechat/",
+      "repoUrl": "https://github.com/Luis0s1/pulsechat",
+      "logo": "https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-pulsechat.svg",
+      "logo2": "https://raw.githubusercontent.com/Luis0s1/pulsechat/main/assets/logo.svg",
+      "logo3": "https://luis0s1.github.io/Luis0s1/assets/logo/logo-pulsechat.svg",
       "tags": {}
     }
   ]
