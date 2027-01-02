@@ -2,9 +2,7 @@
 
 <img src="https://images.weserv.nl/?url=github.com/Luis0s1.png&w=120&h=120&fit=cover&mask=circle&output=png" width="110" height="110" alt="LUIS" />
 
-
-
-# LUIS0S1 
+# LUIS0S1
 
 **Web Product Creator · Minimalist Design & Frontend Engineering**
 
@@ -18,7 +16,7 @@
 
 <br />
 
-**[Projects](#main-projects)** · **[Contact & Commissions](#contact--commissions)** · **[YouTube](https://www.youtube.com/@luis0s1)** · **[Instagram](https://www.instagram.com/luis0s1)**
+**[Projects](#main-projects)** · **[Ecosystem](#ecosystem-integration)** · **[Contact & Commissions](#contact--commissions)** · **[YouTube](https://www.youtube.com/@luis0s1)** · **[Instagram](https://www.instagram.com/luis0s1)**
 
 </div>
 
@@ -34,10 +32,22 @@ I'm **Luis Fernando (`@luis0s1`)**. I build original web applications, responsiv
 
 | Logo | Project | Description | Links |
 | :---: | :--- | :--- | :--- |
-| <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo.svg" width="32" height="32" alt="Atelier Forge" /> | **Atelier Forge** | Modular design system, UI architecture, and interactive documentation. | [Site](https://luis0s1.github.io/forge-ui.md/) · [Repo](https://github.com/Luis0s1/forge-ui.md) |
+| <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo.svg" width="32" height="32" alt="forge-ui.md" /> | **forge-ui.md** *(Atelier Forge)* | Modular design system, UI architecture, and interactive documentation. | [Site](https://luis0s1.github.io/forge-ui.md/) · [Repo](https://github.com/Luis0s1/forge-ui.md) |
 | <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-playhub.svg" width="32" height="32" alt="PlayHub" /> | **PlayHub** | Interactive web platform for lightweight games and digital experiences. | [Site](https://luis0s1.github.io/playhub/) · [Repo](https://github.com/Luis0s1/playhub) |
-| <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-xadra.svg" width="32" height="32" alt="Xadra" /> | **Xadra** | Minimalist chess web app — *offline version* (official version coming soon). | [Offline Version](https://github.com/Luis0s1/xadra-chess-web) · [Repo](https://github.com/Luis0s1/xadra-chess-web) |
+| <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-muxora.svg" width="32" height="32" alt="Muxora" /> | **Muxora** | Web application for media and audio/video experiences. | [Site](https://luis0s1.github.io/muxora/) · [Repo](https://github.com/Luis0s1/muxora) |
+| <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo/logo-festprofile.svg" width="32" height="32" alt="FestProfile" /> | **FestProfile** | Interactive web profile and event showcase app. | [Site](https://luis0s1.github.io/festprofile/) · [Repo](https://github.com/Luis0s1/festprofile) |
+| <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-xadra.svg" width="32" height="32" alt="Xadra" /> | **Xadra** | Minimalist chess web app — *offline version* (official version coming soon). | [Site](https://luis0s1.github.io/xadra-offline) · [Repo](https://github.com/Luis0s1/xadra-offline) |
 | <img src="https://raw.githubusercontent.com/Luis0s1/forge-ui.md/main/assets/logo-pulsechat.svg" width="32" height="32" alt="PulseChat" /> | **PulseChat** | Real-time web messaging and communication application. | [Site](https://luis0s1.github.io/pulsechat/) · [Repo](https://github.com/Luis0s1/pulsechat) |
+
+---
+
+<h3 id="ecosystem-integration">Ecosystem Integration</h3>
+
+All ecosystem files (`script.js`, `ecosystem.json`, `ECOSYSTEM-RULES.md`, and styles) live inside the `assets/` directory:
+
+```html
+<script src="https://luis0s1.github.io/Luis0s1/assets/script.js"></script>
+```
 
 ---
 
@@ -64,3 +74,4 @@ Need a clean website, landing page, or custom web project?
 <sub>Built by <strong>@luis0s1</strong> · Served directly from the profile repository</sub>
 
 </div>
+ME.md…]()
